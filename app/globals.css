@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --ink: #1c1917;
+  --muted: #6b6560;
+  --line: #e7e1d8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17150f;
+    --card: #21201a;
+    --ink: #f5f1e8;
+    --muted: #a8a29e;
+    --line: #35322a;
+  }
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+/* Flip card */
+.flip {
+  perspective: 1200px;
+}
+.flip-inner {
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+.flip.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}

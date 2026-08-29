@@ -1,0 +1,26 @@
+# Firebase App Hosting configuration.
+# Docs: https://firebase.google.com/docs/app-hosting/configure
+
+runConfig:
+  cpu: 1
+  memoryMiB: 1024
+  maxInstances: 5
+  minInstances: 0
+  concurrency: 20
+  # Generation + grading calls to Claude can take a while.
+  timeoutSeconds: 300
+
+env:
+  # Non-secret. Change to claude-sonnet-5 for faster / cheaper generation.
+  - variable: ANTHROPIC_MODEL
+    value: claude-opus-5
+    availability:
+      - RUNTIME
+
+  # Secret. Create it once with:
+  #   firebase apphosting:secrets:set ANTHROPIC_API_KEY
+  # (or in the Firebase console: App Hosting > your backend > Settings > Secrets)
+  - variable: ANTHROPIC_API_KEY
+    secret: ANTHROPIC_API_KEY
+    availability:
+      - RUNTIME
