@@ -3,20 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --bg: #faf7f2;
-  --card: #ffffff;
-  --ink: #1c1917;
-  --muted: #6b6560;
-  --line: #e7e1d8;
+  --bg: #f4f1e9; /* parchment */
+  --card: #fffdf8;
+  --ink: #1a1a1a;
+  --muted: #6b6157;
+  --line: #e0d8c8;
+  --crimson: #a51c30;
+  --crimson-dark: #7d1420;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #17150f;
-    --card: #21201a;
-    --ink: #f5f1e8;
-    --muted: #a8a29e;
-    --line: #35322a;
+    --bg: #14100e;
+    --card: #201b18;
+    --ink: #f3ede2;
+    --muted: #a99f92;
+    --line: #38302a;
+    --crimson: #c8324a;
+    --crimson-dark: #a51c30;
   }
 }
 
@@ -31,9 +35,37 @@ body {
     sans-serif;
 }
 
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+/* Crimson masthead */
+.masthead {
+  background: linear-gradient(180deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+  color: #fdf6ee;
+}
+
+.rule {
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--crimson) 0,
+    var(--crimson) 14px,
+    transparent 14px,
+    transparent 20px
+  );
+}
+
 .card {
   background: var(--card);
   border: 1px solid var(--line);
+}
+
+.card-topline {
+  border-top: 3px solid var(--crimson);
 }
 
 /* Flip card */

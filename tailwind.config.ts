@@ -10,12 +10,13 @@ export default {
       colors: {
         crimson: {
           DEFAULT: "#A51C30",
-          dark: "#8b1626",
+          dark: "#7d1420",
           light: "#c8324a",
         },
+        parchment: "#f4f1e9",
       },
       fontFamily: {
-        serif: ["Georgia", "Cambria", "Times New Roman", "serif"],
+        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
       },
     },
   },

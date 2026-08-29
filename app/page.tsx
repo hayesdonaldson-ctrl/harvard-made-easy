@@ -69,31 +69,47 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">
-          Harvard <span className="text-crimson">Made Easy</span>
-        </h1>
-        <p className="mt-1 text-[var(--muted)]">
-          Drop in lecture notes, textbook pages, or a whole syllabus. Get flashcards, a study guide,
-          or a graded practice test.
-        </p>
+    <>
+      <header className="masthead">
+        <div className="mx-auto flex max-w-3xl items-center gap-4 px-4 py-7">
+          <Shield />
+          <div>
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-white/70">
+              Ve · Ri · Tas
+            </p>
+            <h1 className="font-serif text-3xl font-bold leading-tight text-white">
+              Harvard Made Easy
+            </h1>
+            <p className="mt-0.5 text-sm text-white/80">
+              Lecture notes in. Flashcards, study guides &amp; graded exams out.
+            </p>
+          </div>
+        </div>
+        <div className="rule" />
       </header>
+
+      <main className="mx-auto max-w-3xl px-4 py-10">
+        <p className="mb-8 border-l-2 border-crimson pl-3 font-serif text-lg italic text-[var(--muted)]">
+          Drop in lecture notes, textbook pages, or a whole syllabus — get back something you can
+          actually study from.
+        </p>
 
       {!result && (
         <div className="space-y-6">
           <section>
-            <label className="mb-2 block text-sm font-semibold">1. What do you want?</label>
+            <label className="mb-2 block font-serif text-base font-bold">1. What do you want?</label>
             <div className="grid gap-2 sm:grid-cols-3">
               {OUTPUTS.map((o) => (
                 <button
                   key={o.id}
                   onClick={() => setOutputType(o.id)}
-                  className={`card rounded-xl p-3 text-left text-sm transition ${
-                    outputType === o.id ? "border-crimson ring-1 ring-crimson" : "hover:border-crimson"
+                  className={`card card-topline rounded-lg p-3 text-left text-sm transition ${
+                    outputType === o.id
+                      ? "ring-2 ring-crimson"
+                      : "opacity-80 hover:opacity-100"
                   }`}
                 >
-                  <span className="font-semibold">{o.label}</span>
+                  <span className="font-serif text-base font-bold">{o.label}</span>
                   <span className="mt-1 block text-xs text-[var(--muted)]">{o.blurb}</span>
                 </button>
               ))}
@@ -101,7 +117,7 @@ export default function Home() {
           </section>
 
           <section>
-            <label className="mb-2 block text-sm font-semibold">2. Add your material</label>
+            <label className="mb-2 block font-serif text-base font-bold">2. Add your material</label>
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -147,7 +163,7 @@ export default function Home() {
 
           <section className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block text-sm font-semibold">3. Difficulty</label>
+              <label className="mb-2 block font-serif text-base font-bold">3. Difficulty</label>
               <div className="flex gap-2">
                 {DIFFICULTIES.map((d) => (
                   <button
@@ -164,7 +180,7 @@ export default function Home() {
             </div>
             {showCount && (
               <div>
-                <label className="mb-2 block text-sm font-semibold">
+                <label className="mb-2 block font-serif text-base font-bold">
                   {outputType === "flashcards" ? "Number of cards" : "Number of questions"}: {count}
                 </label>
                 <input
@@ -180,8 +196,9 @@ export default function Home() {
           </section>
 
           <section>
-            <label className="mb-2 block text-sm font-semibold">
-              4. Anything to focus on? <span className="font-normal text-[var(--muted)]">(optional)</span>
+            <label className="mb-2 block font-serif text-base font-bold">
+              4. Anything to focus on?{" "}
+              <span className="font-sans text-sm font-normal text-[var(--muted)]">(optional)</span>
             </label>
             <input
               value={focus}
@@ -196,7 +213,7 @@ export default function Home() {
           <button
             onClick={generate}
             disabled={loading || !hasSource}
-            className="w-full rounded-xl bg-crimson px-5 py-3 font-medium text-white transition disabled:opacity-50"
+            className="w-full rounded-lg bg-crimson px-5 py-3 font-serif text-lg font-bold text-white shadow-sm transition hover:bg-crimson-dark disabled:opacity-50"
           >
             {loading
               ? "Working… this can take up to a minute"
@@ -231,9 +248,42 @@ export default function Home() {
         </div>
       )}
 
-      <footer className="mt-16 border-t border-[var(--line)] pt-4 text-xs text-[var(--muted)]">
-        Generated with Claude. Always check important facts against your source material.
-      </footer>
-    </main>
+        <footer className="mt-16 border-t border-[var(--line)] pt-4 text-xs text-[var(--muted)]">
+          <p>Generated with Claude. Always check important facts against your source material.</p>
+          <p className="mt-1">
+            A personal study tool. Not affiliated with, endorsed by, or connected to Harvard
+            University.
+          </p>
+        </footer>
+      </main>
+    </>
+  );
+}
+
+function Shield() {
+  return (
+    <svg
+      viewBox="0 0 64 76"
+      className="h-14 w-12 shrink-0"
+      aria-hidden="true"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M32 2 60 12v26c0 20-12 30-28 36C16 68 4 58 4 38V12L32 2Z"
+        fill="#fdf6ee"
+        stroke="#fdf6ee"
+        strokeWidth="2"
+      />
+      <path
+        d="M32 8 54 16v22c0 16-9 24-22 29C19 62 10 54 10 38V16L32 8Z"
+        fill="#a51c30"
+      />
+      <path
+        d="M20 30h9v18h-9zM35 30h9v18h-9z"
+        fill="#fdf6ee"
+      />
+      <path d="M20 27l12-4 12 4-12 3-12-3Z" fill="#fdf6ee" />
+    </svg>
   );
 }
