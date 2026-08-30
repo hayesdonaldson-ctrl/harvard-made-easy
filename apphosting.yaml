@@ -4,16 +4,16 @@
 runConfig:
   cpu: 1
   memoryMiB: 1024
-  maxInstances: 5
+  maxInstances: 1
   minInstances: 0
   concurrency: 20
   # Generation + grading calls to Claude can take a while.
   timeoutSeconds: 300
 
 env:
-  # Non-secret. Change to claude-sonnet-5 for faster / cheaper generation.
+  # Non-secret. claude-sonnet-5 for faster / cheaper generation and grading.
   - variable: ANTHROPIC_MODEL
-    value: claude-opus-5
+    value: claude-sonnet-5
     availability:
       - RUNTIME
 
